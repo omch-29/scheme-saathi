@@ -1,7 +1,7 @@
 # Idea Brief: Scheme Saathi
 
-**Team:** [Team name] · **Team ID:** [from techfest.org] · **AWS Builder Center alias:** [your alias]
-**Live prototype:** [CloudFront URL from deploy.sh]
+**Team:** The Last Commit · **Team ID:** TM-7028B1D1F43 · **AWS Builder Center alias:** [your alias]
+**Live prototype:** (https://d93xbh5q4ol2o.cloudfront.net/)
 
 ## The problem
 
