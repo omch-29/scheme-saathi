@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheme Saathi</title>
+<meta name="description" content="Find the scholarships and government schemes you qualify for, in English, Hindi or Marathi.">
+<style>
+  :root {
+    --bg:#fbf7f0; --card:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e6dfd2;
+    --brand:#c2410c; --brand-ink:#ffffff; --good:#166534; --good-bg:#dcfce7;
+    --warn:#92400e; --warn-bg:#fef3c7; --focus:#1d4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161c; --card:#1d2029; --ink:#f1f3f8; --muted:#a3abbb; --line:#2c3140;
+      --brand:#fb923c; --brand-ink:#1a1209; --good:#86efac; --good-bg:#14301f;
+      --warn:#fcd34d; --warn-bg:#3a2e0c; --focus:#93c5fd; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:20px 16px 56px; }
+  header h1 { margin:0; font-size:1.9rem; letter-spacing:-.01em; }
+  header h1 span { color:var(--brand); }
+  header p { margin:.35rem 0 0; color:var(--muted); }
+  .langs { display:flex; gap:8px; margin:18px 0 6px; }
+  .langs button { flex:1; padding:10px; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:10px; font:inherit; cursor:pointer; }
+  .langs button[aria-pressed="true"] { background:var(--brand); color:var(--brand-ink); border-color:var(--brand); font-weight:600; }
+  form { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:14px;
+    display:grid; gap:14px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px){ .row { grid-template-columns:1fr; } }
+  label { display:block; font-weight:600; font-size:.93rem; margin-bottom:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px;
+    background:var(--bg); color:var(--ink); font:inherit; }
+  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .check { display:flex; gap:10px; align-items:flex-start; }
+  .check input { width:auto; margin-top:5px; }
+  .check label { margin:0; font-weight:500; }
+  .primary { background:var(--brand); color:var(--brand-ink); border:0; border-radius:12px; padding:14px;
+    font:inherit; font-weight:700; cursor:pointer; }
+  .primary[disabled] { opacity:.6; cursor:wait; }
+  .privacy { color:var(--muted); font-size:.88rem; margin:0; }
+  #status { margin-top:18px; color:var(--muted); }
+  #status.error { color:#b91c1c; }
+  h2 { font-size:1.25rem; margin:26px 0 10px; }
+  .scheme { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .scheme h3 { margin:6px 0 2px; font-size:1.1rem; }
+  .en-name { color:var(--muted); font-size:.85rem; margin:0 0 6px; }
+  .provider { color:var(--muted); font-size:.88rem; margin:0 0 8px; }
+  .badge { display:inline-block; font-size:.78rem; font-weight:700; padding:3px 10px; border-radius:99px; }
+  .badge.eligible { background:var(--good-bg); color:var(--good); }
+  .badge.partial { background:var(--warn-bg); color:var(--warn); }
+  .tag { display:inline-block; font-size:.78rem; color:var(--muted); border:1px solid var(--line); padding:2px 9px;
+    border-radius:99px; margin-left:6px; }
+  .scheme h4 { margin:14px 0 4px; font-size:.92rem; }
+  .scheme ul { margin:0; padding-left:20px; }
+  .scheme li { margin:2px 0; }
+  .why li { color:var(--muted); }
+  .notes { background:var(--warn-bg); color:var(--warn); border-radius:10px; padding:8px 12px; margin-top:12px; }
+  .notes ul { padding-left:18px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .btn { display:inline-block; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg);
+    color:var(--ink); text-decoration:none; font:inherit; font-size:.92rem; cursor:pointer; }
+  .btn.main { background:var(--brand); color:var(--brand-ink); border-color:var(--brand); font-weight:700; }
+  .remind { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .remind input { width:auto; }
+  footer { margin-top:28px; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Scheme <span>Saathi</span></h1>
+    <p id="tagline"></p>
+  </header>
+
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+    <button type="button" data-lang="mr" aria-pressed="false">मराठी</button>
+  </div>
+
+  <form id="form" novalidate>
+    <div class="row">
+      <div><label for="age" data-t="age"></label><input id="age" name="age" type="number" inputmode="numeric" min="5" max="100"></div>
+      <div><label for="gender" data-t="gender"></label>
+        <select id="gender" name="gender">
+          <option value="F" data-t="female"></option><option value="M" data-t="male"></option><option value="O" data-t="other"></option>
+        </select></div>
+    </div>
+    <div class="row">
+      <div><label for="state" data-t="state"></label>
+        <select id="state" name="state"><option value="Maharashtra" data-t="maharashtra"></option><option value="Other" data-t="otherState"></option></select></div>
+      <div><label for="category" data-t="category"></label>
+        <select id="category" name="category">
+          <option value="General" data-t="cat_General"></option><option value="EWS">EWS</option><option value="OBC">OBC</option>
+          <option value="SBC">SBC</option><option value="VJNT">VJNT</option><option value="SC">SC</option><option value="ST">ST</option>
+        </select></div>
+    </div>
+    <div><label for="income" data-t="income"></label><input id="income" name="income" type="number" inputmode="numeric" min="0" placeholder="e.g. 250000"></div>
+    <div class="row">
+      <div><label for="level" data-t="level"></label>
+        <select id="level" name="level">
+          <option value="class_8" data-t="lv_class_8"></option><option value="class_9_10" data-t="lv_class_9_10"></option>
+          <option value="class_11_12" data-t="lv_class_11_12"></option><option value="diploma" data-t="lv_diploma"></option>
+          <option value="ug" selected data-t="lv_ug"></option><option value="pg" data-t="lv_pg"></option><option value="phd" data-t="lv_phd"></option>
+        </select></div>
+      <div><label for="percentage" data-t="percentage"></label><input id="percentage" name="percentage" type="number" inputmode="decimal" min="0" max="100"></div>
+    </div>
+    <div><label for="technical" data-t="technical"></label>
+      <select id="technical" name="technical"><option value="yes" data-t="yes"></option><option value="no" selected data-t="no"></option></select></div>
+    <div><label for="minority" data-t="minority"></label>
+      <select id="minority" name="minority"><option value="no" selected data-t="no"></option><option value="yes" data-t="yes"></option></select></div>
+    <div class="row">
+      <div><label for="disability" data-t="disability"></label><input id="disability" name="disability" type="number" inputmode="numeric" min="0" max="100" value="0"></div>
+      <div class="check" style="align-self:end"><input id="ex_ward" type="checkbox"><label for="ex_ward" data-t="exward"></label></div>
+    </div>
+    <button class="primary" id="go" type="submit" data-t="check"></button>
+    <p class="privacy" data-t="privacy"></p>
+  </form>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <section id="results" aria-live="polite"></section>
+  <footer><p data-t="disclaimer"></p><p id="stats"></p></footer>
+</div>
+
+<script>
+const T = {
+  en: {
+    tagline:"Find the scholarships and government schemes you qualify for, in your language.",
+    age:"Age", gender:"Gender", female:"Female", male:"Male", other:"Other",
+    state:"State", maharashtra:"Maharashtra", otherState:"Other state", category:"Category", cat_General:"General / Open",
+    income:"Annual family income (₹)", level:"Current level of study", percentage:"Marks in last exam (%), optional",
+    technical:"Is your course technical or professional (engineering, pharmacy, medical, MBA, etc.)?",
+    minority:"Do you belong to a notified minority community (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)?",
+    disability:"Disability percentage (0 if none)", exward:"A parent is or was in the armed forces",
+    yes:"Yes", no:"No", check:"Find my schemes", privacy:"We do not store your details.",
+    lv_class_8:"Class 8", lv_class_9_10:"Class 9 to 10", lv_class_11_12:"Class 11 to 12", lv_diploma:"Diploma",
+    lv_ug:"Graduation (UG)", lv_pg:"Post-graduation (PG)", lv_phd:"PhD",
+    results:"Schemes for you", eligible:"You appear eligible", partial:"Add details to confirm",
+    docs:"Documents needed", how:"How to apply", why:"Why it matches", notes:"Check before applying", missing:"To confirm",
+    apply:"Apply on the official site", listen:"Listen", share:"Share on WhatsApp", remind:"Remind me on", setRemind:"Add reminder",
+    loading:"Checking schemes…", none:"No matching schemes found. Try changing your details.", err:"Something went wrong. Please try again.",
+    found:n=>`${n} scheme${n===1?"":"s"} found`, official:"Official name", deadline:"Deadline",
+    disclaimer:"Guidance only. Always confirm the details on the official portal before applying.",
+    stats:n=>`${n} eligibility checks run so far`, share_intro:"Schemes I may qualify for (via Scheme Saathi):"
+  },
+  hi: {
+    tagline:"जानिए आप किन स्कॉलरशिप और सरकारी योजनाओं के पात्र हैं, अपनी भाषा में।",
+    age:"उम्र", gender:"लिंग", female:"महिला", male:"पुरुष", other:"अन्य",
+    state:"राज्य", maharashtra:"महाराष्ट्र", otherState:"अन्य राज्य", category:"वर्ग", cat_General:"सामान्य / खुला",
+    income:"परिवार की वार्षिक आय (₹)", level:"अभी की पढ़ाई का स्तर", percentage:"पिछली परीक्षा के अंक (%), वैकल्पिक",
+    technical:"क्या आपका कोर्स तकनीकी या प्रोफेशनल है (इंजीनियरिंग, फार्मेसी, मेडिकल, MBA आदि)?",
+    minority:"क्या आप अधिसूचित अल्पसंख्यक समुदाय (मुस्लिम, ईसाई, सिख, बौद्ध, जैन, पारसी) से हैं?",
+    disability:"दिव्यांगता प्रतिशत (नहीं है तो 0)", exward:"माता-पिता में से कोई सेना में है या था",
+    yes:"हाँ", no:"नहीं", check:"मेरी योजनाएँ खोजें", privacy:"हम आपकी जानकारी सहेजते नहीं हैं।",
+    lv_class_8:"कक्षा 8", lv_class_9_10:"कक्षा 9 से 10", lv_class_11_12:"कक्षा 11 से 12", lv_diploma:"डिप्लोमा",
+    lv_ug:"स्नातक (UG)", lv_pg:"स्नातकोत्तर (PG)", lv_phd:"पीएचडी",
+    results:"आपके लिए योजनाएँ", eligible:"आप पात्र लगते हैं", partial:"पुष्टि के लिए जानकारी जोड़ें",
+    docs:"ज़रूरी दस्तावेज़", how:"आवेदन कैसे करें", why:"यह क्यों मेल खाती है", notes:"आवेदन से पहले जाँचें", missing:"पुष्टि के लिए",
+    apply:"आधिकारिक साइट पर आवेदन करें", listen:"सुनें", share:"WhatsApp पर भेजें", remind:"मुझे इस तारीख़ को याद दिलाएँ", setRemind:"रिमाइंडर जोड़ें",
+    loading:"योजनाएँ खोजी जा रही हैं…", none:"कोई मेल खाती योजना नहीं मिली। अपनी जानकारी बदलकर देखें।", err:"कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।",
+    found:n=>`${n} योजनाएँ मिलीं`, official:"आधिकारिक नाम", deadline:"अंतिम तारीख़",
+    disclaimer:"यह केवल मार्गदर्शन है। आवेदन से पहले आधिकारिक पोर्टल पर जानकारी की पुष्टि करें।",
+    stats:n=>`अब तक ${n} पात्रता जाँचें हो चुकी हैं`, share_intro:"मैं इन योजनाओं के लिए पात्र हो सकता/सकती हूँ (Scheme Saathi से):"
+  },
+  mr: {
+    tagline:"तुम्ही कोणत्या शिष्यवृत्ती आणि सरकारी योजनांसाठी पात्र आहात ते तुमच्या भाषेत जाणून घ्या.",
+    age:"वय", gender:"लिंग", female:"स्त्री", male:"पुरुष", other:"इतर",
+    state:"राज्य", maharashtra:"महाराष्ट्र", otherState:"इतर राज्य", category:"प्रवर्ग", cat_General:"सर्वसाधारण / खुला",
+    income:"कुटुंबाचे वार्षिक उत्पन्न (₹)", level:"सध्याचे शिक्षण", percentage:"मागील परीक्षेतील गुण (%), ऐच्छिक",
+    technical:"तुमचा अभ्यासक्रम तांत्रिक किंवा व्यावसायिक आहे का (अभियांत्रिकी, फार्मसी, वैद्यकीय, MBA इ.)?",
+    minority:"तुम्ही अधिसूचित अल्पसंख्याक समुदायाचे (मुस्लिम, ख्रिश्चन, शीख, बौद्ध, जैन, पारशी) आहात का?",
+    disability:"दिव्यांगत्वाची टक्केवारी (नसल्यास 0)", exward:"आई-वडिलांपैकी कोणी सैन्यात आहे किंवा होते",
+    yes:"होय", no:"नाही", check:"माझ्या योजना शोधा", privacy:"आम्ही तुमची माहिती साठवत नाही.",
+    lv_class_8:"इयत्ता 8वी", lv_class_9_10:"इयत्ता 9वी ते 10वी", lv_class_11_12:"इयत्ता 11वी ते 12वी", lv_diploma:"डिप्लोमा",
+    lv_ug:"पदवी (UG)", lv_pg:"पदव्युत्तर (PG)", lv_phd:"पीएच.डी.",
+    results:"तुमच्यासाठी योजना", eligible:"तुम्ही पात्र दिसता", partial:"खात्रीसाठी माहिती भरा",
+    docs:"आवश्यक कागदपत्रे", how:"अर्ज कसा करावा", why:"ही योजना का जुळते", notes:"अर्ज करण्यापूर्वी तपासा", missing:"खात्रीसाठी",
+    apply:"अधिकृत संकेतस्थळावर अर्ज करा", listen:"ऐका", share:"WhatsApp वर पाठवा", remind:"मला या तारखेला आठवण करून द्या", setRemind:"आठवण जोडा",
+    loading:"योजना शोधत आहोत…", none:"जुळणारी योजना सापडली नाही. तुमची माहिती बदलून पहा.", err:"काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
+    found:n=>`${n} योजना सापडल्या`, official:"अधिकृत नाव", deadline:"अंतिम तारीख",
+    disclaimer:"हे फक्त मार्गदर्शन आहे. अर्ज करण्यापूर्वी अधिकृत पोर्टलवर माहितीची खात्री करा.",
+    stats:n=>`आतापर्यंत ${n} पात्रता तपासण्या झाल्या`, share_intro:"मी या योजनांसाठी पात्र असू शकतो/शकते (Scheme Saathi वरून):"
+  }
+};
+const SPEECH = { en:"en-IN", hi:"hi-IN", mr:"mr-IN" };
+let lang = "en";
+let lastData = null;
+
+const $ = (s, el=document) => el.querySelector(s);
+const el = (tag, props={}, ...kids) => {
+  const n = document.createElement(tag);
+  Object.entries(props).forEach(([k,v]) => k==="class" ? n.className=v : k==="text" ? n.textContent=v : n.setAttribute(k,v));
+  kids.flat().forEach(k => k && n.append(k));
+  return n;
+};
+const list = items => el("ul", {}, items.map(t => el("li", {text:t})));
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  $("#tagline").textContent = T[lang].tagline;
+  document.querySelectorAll("[data-t]").forEach(n => { n.textContent = T[lang][n.dataset.t]; });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  loadStats();
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang; applyLang();
+  if (lastData) submit();   // re-run so results come back in the new language
+}));
+
+function profile() {
+  const v = id => $("#"+id).value;
+  return {
+    lang, age:v("age"), gender:v("gender"), state:v("state"), category:v("category"), income:v("income"),
+    level:v("level"), percentage:v("percentage"), technical:v("technical"), minority:v("minority"),
+    disability:v("disability"), ex_ward:$("#ex_ward").checked
+  };
+}
+
+async function submit() {
+  const status = $("#status"), btn = $("#go");
+  status.className = ""; status.textContent = T[lang].loading; btn.disabled = true;
+  try {
+    const res = await fetch("/api/match", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(profile()) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "error");
+    lastData = data;
+    render(data);
+    status.textContent = data.warning || "";
+    loadStats();
+  } catch (e) {
+    status.className = "error"; status.textContent = (e.message && e.message !== "error" && e.message !== "Failed to fetch") ? e.message : T[lang].err;
+  } finally { btn.disabled = false; }
+}
+$("#form").addEventListener("submit", e => { e.preventDefault(); submit(); });
+
+function icsFor(name, url, dateStr) {
+  const d = dateStr.replaceAll("-", "");
+  const next = new Date(dateStr + "T00:00:00"); next.setDate(next.getDate() + 1);
+  const d2 = next.toISOString().slice(0,10).replaceAll("-", "");
+  const esc = s => s.replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Scheme Saathi//EN","BEGIN:VEVENT",
+    `UID:${Date.now()}@schemesaathi`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,"")}`,
+    `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${d2}`, `SUMMARY:${esc("Apply: " + name)}`,
+    `DESCRIPTION:${esc("Official site: " + url)}`, "END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+
+function card(s) {
+  const t = T[lang];
+  const c = el("article", {class:"scheme"});
+  c.append(
+    el("div", {}, el("span", {class:"badge " + s.status, text: s.status === "eligible" ? t.eligible : t.partial}),
+       el("span", {class:"tag", text:s.category})),
+    el("h3", {text:s.name}),
+    lang !== "en" ? el("p", {class:"en-name", text:`${t.official}: ${s.name_en}`}) : null,
+    el("p", {class:"provider", text:s.provider}),
+    el("p", {text:s.benefit})
+  );
+  if (s.missing.length) c.append(el("div", {class:"notes"}, el("strong", {text:t.missing}), list(s.missing)));
+  if (s.reasons.length) c.append(el("h4", {text:t.why}), el("div", {class:"why"}, list(s.reasons)));
+  c.append(el("h4", {text:t.docs}), list(s.documents), el("h4", {text:t.how}), el("p", {text:s.how_to_apply}),
+           el("p", {class:"provider", text:`${t.deadline}: ${s.deadline_note}`}));
+  if (s.notes.length) c.append(el("div", {class:"notes"}, el("strong", {text:t.notes}), list(s.notes)));
+
+  const actions = el("div", {class:"actions"});
+  actions.append(el("a", {class:"btn main", href:s.apply_url, target:"_blank", rel:"noopener noreferrer", text:t.apply}));
+  if ("speechSynthesis" in window) {
+    const listen = el("button", {class:"btn", type:"button", text:"🔊 " + t.listen});
+    listen.addEventListener("click", () => {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance([s.name, s.benefit, s.how_to_apply].join(". "));
+      u.lang = SPEECH[lang]; speechSynthesis.speak(u);
+    });
+    actions.append(listen);
+  }
+  const msg = `${t.share_intro}\n${s.name_en}\n${s.apply_url}`;
+  actions.append(el("a", {class:"btn", href:"https://wa.me/?text=" + encodeURIComponent(msg), target:"_blank", rel:"noopener noreferrer", text:"💬 " + t.share}));
+  c.append(actions);
+
+  const date = el("input", {type:"date", "aria-label":t.remind});
+  const add = el("button", {class:"btn", type:"button", text:"📅 " + t.setRemind});
+  add.addEventListener("click", () => {
+    if (!date.value) { date.focus(); return; }
+    const blob = new Blob([icsFor(s.name_en, s.apply_url, date.value)], {type:"text/calendar"});
+    const a = el("a", {href:URL.createObjectURL(blob), download:"scheme-reminder.ics"});
+    document.body.append(a); a.click(); a.remove();
+  });
+  c.append(el("div", {class:"remind"}, el("span", {text:t.remind}), date, add));
+  return c;
+}
+
+function render(data) {
+  const box = $("#results"); box.replaceChildren();
+  if (!data.results.length) { box.append(el("p", {text:T[lang].none})); return; }
+  box.append(el("h2", {text:`${T[lang].results} · ${T[lang].found(data.count)}`}), ...data.results.map(card));
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+async function loadStats() {
+  try {
+    const r = await fetch("/api/stats"); const d = await r.json();
+    $("#stats").textContent = d.checks ? T[lang].stats(d.checks) : "";
+  } catch { /* stats are optional */ }
+}
+
+applyLang();
+</script>
+</body>
+</html>
