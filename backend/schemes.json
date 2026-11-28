@@ -1,0 +1,341 @@
+{
+  "_meta": {
+    "note": "Starter dataset of 18 schemes (central + Maharashtra). Rules are simplified for matching. ALWAYS verify each entry against the official portal before relying on it, and expand this list to 40-50 schemes before the demo.",
+    "last_reviewed": "UNVERIFIED - fill in after checking each official portal"
+  },
+  "schemes": [
+    {
+      "id": "central_post_matric_sc",
+      "name": "Post Matric Scholarship for Scheduled Castes (Central)",
+      "provider": "Ministry of Social Justice & Empowerment, Govt of India",
+      "category": "Scholarship",
+      "priority": 1,
+      "benefit": "Covers course fees and gives a yearly maintenance allowance to SC students studying after Class 10.",
+      "rules": {
+        "categories": ["SC"],
+        "levels": ["class_11_12", "diploma", "ug", "pg", "phd"],
+        "max_income": 250000
+      },
+      "documents": ["Caste certificate", "Income certificate", "Aadhaar card", "Bank passbook (Aadhaar-linked)", "Previous year marksheet", "Admission / fee receipt"],
+      "how_to_apply": "Register on the National Scholarship Portal, fill the application, upload documents, and submit. Then get it verified by your college nodal officer.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Windows open each academic year, usually around Aug-Nov. Check the portal for the current last date.",
+      "notes": ["Check the current income limit and course list on the portal."]
+    },
+    {
+      "id": "central_post_matric_st",
+      "name": "Post Matric Scholarship for Scheduled Tribes (Central)",
+      "provider": "Ministry of Tribal Affairs, Govt of India",
+      "category": "Scholarship",
+      "priority": 1,
+      "benefit": "Financial help with fees and living costs for ST students studying after Class 10.",
+      "rules": {
+        "categories": ["ST"],
+        "levels": ["class_11_12", "diploma", "ug", "pg", "phd"],
+        "max_income": 250000
+      },
+      "documents": ["Tribe certificate", "Income certificate", "Aadhaar card", "Bank passbook (Aadhaar-linked)", "Previous year marksheet", "Admission / fee receipt"],
+      "how_to_apply": "Apply on the National Scholarship Portal and submit for verification at your institute.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Check the National Scholarship Portal for this year's last date.",
+      "notes": ["Check the current income limit on the portal."]
+    },
+    {
+      "id": "central_post_matric_disability",
+      "name": "Post Matric Scholarship for Students with Disabilities",
+      "provider": "Dept. of Empowerment of Persons with Disabilities, Govt of India",
+      "category": "Scholarship",
+      "priority": 1,
+      "benefit": "Helps students with 40% or more disability pay for post-Class 10 education.",
+      "rules": {
+        "disability_min": 40,
+        "levels": ["class_11_12", "diploma", "ug", "pg", "phd"],
+        "max_income": 250000
+      },
+      "documents": ["Disability certificate / UDID card", "Income certificate", "Aadhaar card", "Bank passbook (Aadhaar-linked)", "Previous year marksheet", "Admission / fee receipt"],
+      "how_to_apply": "Apply on the National Scholarship Portal with your UDID or disability certificate.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Check the National Scholarship Portal for this year's last date.",
+      "notes": []
+    },
+    {
+      "id": "minority_post_matric",
+      "name": "Post Matric Scholarship for Minorities",
+      "provider": "Ministry of Minority Affairs, Govt of India",
+      "category": "Scholarship",
+      "priority": 2,
+      "benefit": "Fee and maintenance support for minority students after Class 10.",
+      "rules": {
+        "requires_minority": true,
+        "levels": ["class_11_12", "diploma", "ug", "pg", "phd"],
+        "max_income": 200000,
+        "min_percentage": 50
+      },
+      "documents": ["Minority community proof / affidavit", "Income certificate", "Aadhaar card", "Bank passbook (Aadhaar-linked)", "Previous year marksheet (50%+)", "Admission / fee receipt"],
+      "how_to_apply": "Apply on the National Scholarship Portal; your institute verifies the application.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Check the National Scholarship Portal for this year's last date.",
+      "notes": ["Must have scored at least 50% in the previous exam. Fresh and renewal rules differ."]
+    },
+    {
+      "id": "minority_merit_cum_means",
+      "name": "Merit-cum-Means Scholarship for Minorities (Technical / Professional courses)",
+      "provider": "Ministry of Minority Affairs, Govt of India",
+      "category": "Scholarship",
+      "priority": 2,
+      "benefit": "Helps minority students in technical and professional courses pay course fees and maintenance.",
+      "rules": {
+        "requires_minority": true,
+        "requires_technical": true,
+        "levels": ["diploma", "ug", "pg"],
+        "max_income": 250000,
+        "min_percentage": 50
+      },
+      "documents": ["Minority community proof / affidavit", "Income certificate", "Aadhaar card", "Bank passbook (Aadhaar-linked)", "Previous year marksheet (50%+)", "Admission / fee receipt"],
+      "how_to_apply": "Apply on the National Scholarship Portal.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Check the National Scholarship Portal for this year's last date.",
+      "notes": ["Your course and institute must be in the notified list for this scheme."]
+    },
+    {
+      "id": "pm_yasasvi",
+      "name": "PM YASASVI Scholarship for OBC / DNT students",
+      "provider": "Ministry of Social Justice & Empowerment, Govt of India",
+      "category": "Scholarship",
+      "priority": 2,
+      "benefit": "Yearly scholarship for OBC and Denotified / Nomadic Tribe students in Classes 9 to 12.",
+      "rules": {
+        "categories": ["OBC", "VJNT"],
+        "levels": ["class_9_10", "class_11_12"],
+        "max_income": 250000
+      },
+      "documents": ["Caste certificate", "Income certificate", "Aadhaar card", "Bank passbook (Aadhaar-linked)", "Previous year marksheet", "School bonafide"],
+      "how_to_apply": "Apply on the National Scholarship Portal. Selection may depend on an entrance test for some levels.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Check the National Scholarship Portal for this year's last date.",
+      "notes": ["Some levels are selected through a national test; check the current notice."]
+    },
+    {
+      "id": "central_sector_ccuss",
+      "name": "Central Sector Scholarship for College and University Students",
+      "provider": "Dept. of Higher Education, Govt of India",
+      "category": "Scholarship",
+      "priority": 3,
+      "benefit": "Merit-based yearly scholarship for regular degree students from lower-income families.",
+      "rules": {
+        "levels": ["ug", "pg"],
+        "max_income": 450000
+      },
+      "documents": ["Class 12 marksheet", "Income certificate", "Aadhaar card", "Bank passbook (Aadhaar-linked)", "Admission / fee receipt"],
+      "how_to_apply": "Apply on the National Scholarship Portal after taking admission.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Check the National Scholarship Portal for this year's last date.",
+      "notes": ["You must be above the Class 12 board percentile cut-off (top 20% of your board) to qualify."]
+    },
+    {
+      "id": "aicte_pragati",
+      "name": "AICTE Pragati Scholarship for Girls",
+      "provider": "AICTE, Govt of India",
+      "category": "Scholarship",
+      "priority": 2,
+      "benefit": "Yearly support for girls studying in AICTE-approved technical degree or diploma courses.",
+      "rules": {
+        "gender": "F",
+        "requires_technical": true,
+        "levels": ["diploma", "ug"],
+        "max_income": 800000
+      },
+      "documents": ["Income certificate", "Aadhaar card", "Admission letter", "Bank passbook (Aadhaar-linked)", "Previous year marksheet"],
+      "how_to_apply": "Apply through the National Scholarship Portal.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Check the National Scholarship Portal for this year's last date.",
+      "notes": ["Usually limited to two girl children per family and to AICTE-approved institutes. Confirm the scheme is open this year."]
+    },
+    {
+      "id": "aicte_saksham",
+      "name": "AICTE Saksham Scholarship for Specially-abled Students",
+      "provider": "AICTE, Govt of India",
+      "category": "Scholarship",
+      "priority": 2,
+      "benefit": "Yearly support for students with 40% or more disability in AICTE-approved technical courses.",
+      "rules": {
+        "disability_min": 40,
+        "requires_technical": true,
+        "levels": ["diploma", "ug"],
+        "max_income": 800000
+      },
+      "documents": ["Disability certificate / UDID card", "Income certificate", "Aadhaar card", "Admission letter", "Bank passbook (Aadhaar-linked)"],
+      "how_to_apply": "Apply through the National Scholarship Portal.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "Check the National Scholarship Portal for this year's last date.",
+      "notes": ["Confirm the scheme is open this year."]
+    },
+    {
+      "id": "nmms",
+      "name": "National Means-cum-Merit Scholarship (NMMS)",
+      "provider": "Ministry of Education, Govt of India",
+      "category": "Scholarship",
+      "priority": 3,
+      "benefit": "Yearly scholarship to bright Class 8 students from low-income families to continue studying till Class 12.",
+      "rules": {
+        "levels": ["class_8"],
+        "max_income": 350000
+      },
+      "documents": ["Income certificate", "Caste certificate (if applicable)", "Class 7 marksheet", "Aadhaar card", "School bonafide"],
+      "how_to_apply": "Your school registers you for the state-level NMMS exam. Ask your class teacher or headmaster early.",
+      "apply_url": "https://scholarships.gov.in",
+      "deadline_note": "The exam form is usually filled in the first half of the school year. Ask your school for dates.",
+      "notes": ["Needs minimum marks in Class 7 and a government or aided school. Selection is through a state exam."]
+    },
+    {
+      "id": "mh_ebc_fee",
+      "name": "EBC Fee Concession (Rajarshi Shahu Maharaj Shikshan Shulk Shishyavrutti)",
+      "provider": "Government of Maharashtra",
+      "category": "Fee concession",
+      "priority": 1,
+      "benefit": "Reduces tuition and exam fees by about half for open-category students in professional courses in Maharashtra.",
+      "rules": {
+        "states": ["Maharashtra"],
+        "categories": ["General", "EWS"],
+        "requires_technical": true,
+        "levels": ["diploma", "ug", "pg"],
+        "max_income": 800000
+      },
+      "documents": ["Income certificate", "Domicile certificate", "Aadhaar card", "Admission letter / CAP allotment", "Bank passbook"],
+      "how_to_apply": "Apply on the MahaDBT portal after admission. The college verifies it.",
+      "apply_url": "https://mahadbt.maharashtra.gov.in",
+      "deadline_note": "Check MahaDBT for this year's window.",
+      "notes": ["Confirm the exact fee share and course list on MahaDBT."]
+    },
+    {
+      "id": "mh_obc_freeship",
+      "name": "Maharashtra Freeship / Fee Reimbursement for OBC, VJNT and SBC students",
+      "provider": "Government of Maharashtra",
+      "category": "Fee concession",
+      "priority": 1,
+      "benefit": "Reimburses tuition fees for OBC, VJNT and SBC students in professional courses in Maharashtra.",
+      "rules": {
+        "states": ["Maharashtra"],
+        "categories": ["OBC", "VJNT", "SBC"],
+        "requires_technical": true,
+        "levels": ["diploma", "ug", "pg"],
+        "max_income": 800000
+      },
+      "documents": ["Caste certificate", "Caste validity (if available)", "Income certificate", "Domicile certificate", "Aadhaar card", "Admission letter / CAP allotment"],
+      "how_to_apply": "Apply on the MahaDBT portal after admission.",
+      "apply_url": "https://mahadbt.maharashtra.gov.in",
+      "deadline_note": "Check MahaDBT for this year's window.",
+      "notes": ["Confirm the income limit and covered courses on MahaDBT."]
+    },
+    {
+      "id": "mh_girls_fee_waiver",
+      "name": "Maharashtra Higher Education Fee Waiver for Girls",
+      "provider": "Government of Maharashtra",
+      "category": "Fee concession",
+      "priority": 1,
+      "benefit": "Helps girls from eligible families by waiving fees in professional courses in Maharashtra.",
+      "rules": {
+        "states": ["Maharashtra"],
+        "gender": "F",
+        "categories": ["EWS", "OBC", "SBC"],
+        "requires_technical": true,
+        "levels": ["diploma", "ug", "pg"],
+        "max_income": 800000
+      },
+      "documents": ["Income certificate", "Caste / EWS certificate", "Domicile certificate", "Aadhaar card", "Admission letter"],
+      "how_to_apply": "Apply through your college or the MahaDBT portal as directed in the current government notice.",
+      "apply_url": "https://mahadbt.maharashtra.gov.in",
+      "deadline_note": "Ask your college admission cell for the current deadline.",
+      "notes": ["Details of this scheme have been updated by the state; confirm the current rules with your college before applying."]
+    },
+    {
+      "id": "mh_swadhar",
+      "name": "Dr. Babasaheb Ambedkar Swadhar Yojana (Maharashtra)",
+      "provider": "Social Justice Dept., Government of Maharashtra",
+      "category": "Living-cost support",
+      "priority": 2,
+      "benefit": "Gives an annual allowance for food, stay and other costs to SC and Neo-Buddhist students who could not get a government hostel seat.",
+      "rules": {
+        "states": ["Maharashtra"],
+        "categories": ["SC"],
+        "levels": ["class_11_12", "diploma", "ug", "pg"]
+      },
+      "documents": ["Caste certificate", "Income certificate", "Aadhaar card", "Admission proof", "Proof of not being admitted to a government hostel", "Bank passbook"],
+      "how_to_apply": "Apply through the Social Justice Department's student portal or your district social welfare office.",
+      "apply_url": "https://sjsa.maharashtra.gov.in",
+      "deadline_note": "Check with your District Social Welfare Officer for the current dates.",
+      "notes": ["Income and merit conditions may apply. Confirm with your district social welfare office."]
+    },
+    {
+      "id": "pm_vidyalaxmi",
+      "name": "PM-Vidyalaxmi Education Loan Scheme",
+      "provider": "Dept. of Higher Education, Govt of India",
+      "category": "Education loan",
+      "priority": 3,
+      "benefit": "Collateral-free education loans for admission to top-ranked institutions, with interest support for lower-income families.",
+      "rules": {
+        "levels": ["ug", "pg"]
+      },
+      "documents": ["Admission letter", "Fee structure", "Aadhaar card", "PAN card", "Income proof", "Previous marksheets"],
+      "how_to_apply": "Apply through the PM-Vidyalaxmi portal; one form can go to several banks.",
+      "apply_url": "https://pmvidyalaxmi.co.in",
+      "deadline_note": "Open throughout the year. Apply as soon as you have an admission offer.",
+      "notes": ["Your institute must be in the notified list. Interest support is for families with income up to Rs 8 lakh and those not getting other scholarships or subsidies."]
+    },
+    {
+      "id": "mh_ladki_bahin",
+      "name": "Mukhyamantri Majhi Ladki Bahin Yojana",
+      "provider": "Government of Maharashtra",
+      "category": "Monthly cash support",
+      "priority": 2,
+      "benefit": "Monthly cash support for eligible women of low-income families in Maharashtra.",
+      "rules": {
+        "states": ["Maharashtra"],
+        "gender": "F",
+        "min_age": 21,
+        "max_age": 65,
+        "max_income": 250000
+      },
+      "documents": ["Aadhaar card", "Domicile proof", "Income proof or ration card", "Bank passbook (Aadhaar-linked)", "Photo"],
+      "how_to_apply": "Apply through the official portal or your local Anganwadi / Setu centre.",
+      "apply_url": "https://ladakibahin.maharashtra.gov.in",
+      "deadline_note": "Check the official portal for the current status of applications.",
+      "notes": ["The scheme's rules and verification steps have changed over time. Confirm current status on the official portal."]
+    },
+    {
+      "id": "mjpjay",
+      "name": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+      "provider": "State Health Assurance Society, Government of Maharashtra",
+      "category": "Health cover",
+      "priority": 2,
+      "benefit": "Cashless treatment for serious illnesses at empanelled hospitals for eligible families.",
+      "rules": {
+        "states": ["Maharashtra"]
+      },
+      "documents": ["Ration card", "Aadhaar card", "Photo ID", "Hospital referral / diagnosis papers"],
+      "how_to_apply": "Go to the Arogya Mitra desk at an empanelled hospital with your ration card and ID.",
+      "apply_url": "https://www.jeevandayee.gov.in",
+      "deadline_note": "No deadline; use when treatment is needed.",
+      "notes": ["Eligibility depends on your ration card type and the current notified list of families. Confirm at the hospital help desk."]
+    },
+    {
+      "id": "pm_scholarship_ex_servicemen",
+      "name": "Prime Minister's Scholarship Scheme for wards of ex-servicemen",
+      "provider": "Kendriya Sainik Board, Ministry of Defence",
+      "category": "Scholarship",
+      "priority": 2,
+      "benefit": "Monthly scholarship for children of ex-servicemen and widows in professional degree courses.",
+      "rules": {
+        "requires_ex_serviceman_ward": true,
+        "requires_technical": true,
+        "levels": ["diploma", "ug", "pg"],
+        "min_percentage": 60
+      },
+      "documents": ["Parent's ex-servicemen / widow ID card", "Admission letter", "Class 12 marksheet", "Bank passbook", "Aadhaar card"],
+      "how_to_apply": "Apply on the Kendriya Sainik Board scholarship portal.",
+      "apply_url": "https://ksb.gov.in",
+      "deadline_note": "Check the Kendriya Sainik Board website for this year's dates.",
+      "notes": ["Rules differ for ex-servicemen and Coast Guard / paramilitary families. Confirm which category applies to you."]
+    }
+  ]
+}
