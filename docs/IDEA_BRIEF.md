@@ -1,6 +1,6 @@
 # Idea Brief: Scheme Saathi
 
-**Team:** The Last Commit · **Team ID:** TM-7028B1D1F43 · **AWS Builder Center alias:** [your alias]
+**Team:** The Last Commit · **Team ID:** TM-7028B1D1F43 · **AWS Builder Center alias:** @omc29
 **Live prototype:** (https://d93xbh5q4ol2o.cloudfront.net/)
 
 ## The problem
